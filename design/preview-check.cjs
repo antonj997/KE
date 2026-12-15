@@ -42,15 +42,39 @@ async function main(){
   await live.getByRole('button',{name:'Skapa fakturautkast'}).click();
   assert.match(await live.locator('.invoice-total').innerText(),/1 625,00/);
   await live.getByRole('button',{name:'ROT-avdrag',exact:false}).click();
-  await live.getByLabel('Fastighetsbeteckning').fill('Demo Eken 1:23');
+  await live.getByLabel('Fastighetsbeteckning',{exact:false}).fill('Demo Eken 1:23');
+  await live.locator('input[name=pnr0]').fill('19121212-1213');
   await live.getByRole('checkbox').check();
   await live.getByRole('button',{name:'Visa preliminärt avdrag'}).click();
+  assert.match(await live.locator('.sheet .validation').innerText(),/personnummer/);
+  await live.locator('input[name=pnr0]').fill('19121212-1212');
+  await live.getByRole('button',{name:'Visa preliminärt avdrag'}).click();
   assert.match(await live.locator('.invoice-total').innerText(),/1 343,75/);
-  await live.getByRole('button',{name:'Granska & skicka'}).click();
+  // ROT-taket: redan använt 49 900 kr ger högst 100 kr avdrag.
+  await live.getByRole('button',{name:'ROT-avdrag',exact:false}).click();
+  await live.locator('input[name=used0]').fill('49900');
   await live.getByRole('checkbox').check();
+  await live.getByRole('button',{name:'Visa preliminärt avdrag'}).click();
+  assert.match(await live.locator('.invoice-total').innerText(),/1 525,00/);
+  await live.getByRole('button',{name:'ROT-avdrag',exact:false}).click();
+  await live.locator('input[name=used0]').fill('0');
+  await live.getByRole('checkbox').check();
+  await live.getByRole('button',{name:'Visa preliminärt avdrag'}).click();
+  assert.match(await live.innerText(),/Egenkontroll ej signerad/);
+  await live.getByRole('button',{name:'Granska & skicka'}).click();
+  for(const box of await live.locator('.sheet input[type=checkbox]').all())await box.check();
   await live.getByRole('button',{name:'Simulera utskick'}).click();
+  assert.match(await live.innerText(),/2026-042/);
   await live.getByRole('button',{name:'Markera som betald'}).click();
-  assert.match(await live.innerText(),/Markerad som betald/);
+  await live.getByLabel('Betalsätt').selectOption('swish');
+  await live.getByRole('button',{name:'Spara betalning'}).click();
+  assert.match(await live.innerText(),/Redo att begära/);
+  assert.match(await live.innerText(),/2027-01-31/);
+  assert.match(await live.innerText(),/19121212-\*\*\*\*/);
+  await live.locator('.phone-content').screenshot({path:path.join(out,'rot-case.png')});
+  for(const box of await live.locator('form[data-form=rot-request] input[required]').all())await box.check();
+  await live.getByRole('button',{name:'Markera begäran som skickad'}).click();
+  assert.match(await live.innerText(),/Begäran markerad som skickad/);
   await live.getByRole('button',{name:'Fakturor',exact:true}).click();
   await live.getByRole('button',{name:'Förfallna',exact:true}).click();
   assert.equal(await live.locator('.invoice-list-row').count(),1);
@@ -58,6 +82,37 @@ async function main(){
   await live.getByRole('button',{name:'Utkast',exact:true}).click();
   assert.match(await live.innerText(),/Inga fakturautkast kvar/);
   console.log('Customer → job → time/material → invoice → ROT → simulated send → paid: OK');
+  // Egenkontroll: alla punkter, avvikelse kräver anteckning, signering.
+  await live.getByRole('button',{name:'Jobb',exact:true}).click();
+  await live.getByRole('button',{name:'Sara Andersson',exact:false}).first().click().catch(()=>{});
+  await page.evaluate(()=>navigate('egenkontroll'));
+  const rows=live.locator('.ek-row');const n=await rows.count();assert.equal(n,15);
+  for(let i=0;i<n;i++){
+    await live.locator('.ek-row').nth(i).click();
+    const choice=i===2?'Avvikelse':'Utfört, OK';
+    await live.locator('.sheet').getByRole('radio',{name:choice}).check();
+    await live.locator('.sheet').getByRole('button',{name:'Spara'}).click();
+    if(i===2){assert.match(await live.locator('.sheet .validation').innerText(),/Beskriv avvikelsen/);await live.locator('.sheet textarea').fill('Saknad behörighet för extra uppgift, kollega gör den.');await live.locator('.sheet').getByRole('button',{name:'Spara'}).click();}
+  }
+  await live.getByRole('button',{name:'Signera egenkontrollen'}).click();
+  await live.locator('.sheet input[type=checkbox]').check();
+  await live.locator('.sheet').getByRole('button',{name:'Signera'}).click();
+  assert.match(await live.innerText(),/Signerad av Jimmy/);
+  await live.locator('.phone-content').evaluate(el=>el.scrollTop=0);
+  await live.locator('.phone').screenshot({path:path.join(out,'egenkontroll.png')});
+  await live.getByRole('button',{name:'Företagets egenkontrollprogram'}).click();
+  assert.match(await live.innerText(),/Årlig översyn/);
+  await live.locator('.phone').screenshot({path:path.join(out,'egenkontrollprogram.png')});
+  console.log('Egenkontroll checklist, deviation note, signing, program page: OK');
+  // Omvänd byggmoms för byggföretag.
+  await page.getByRole('button',{name:'Börja om med exempeldata'}).click();
+  await page.evaluate(()=>{state.job.customerId=4;navigate('invoice');});
+  assert.match(await live.innerText(),/omvänd betalningsskyldighet/);
+  assert.match(await live.locator('.invoice-total').innerText(),/3 455,00/);
+  await live.getByRole('button',{name:'Förhandsgranska fakturan'}).click();
+  assert.match(await live.innerText(),/Omvänd betalningsskyldighet\. Köparens momsreg\.nr SE556600000001/);
+  await live.locator('.phone').screenshot({path:path.join(out,'invoice-reverse-charge.png')});
+  console.log('Reverse-charge construction VAT: OK');
   await page.getByRole('button',{name:'Börja om med exempeldata'}).click();
   await live.getByRole('button',{name:'Öppna jobbet'}).click();
   await live.getByRole('button',{name:'Starta timer'}).click();
