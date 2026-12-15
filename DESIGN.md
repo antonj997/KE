@@ -1,6 +1,6 @@
 ---
 name: Kragsta Elektriska — exploratory phone concept
-description: A calm working day, from customer to invoice.
+description: Design system for the Kragsta Elektriska invoicing and customer app.
 colors:
   paper: "#f7f7f2"
   ink: "#252923"
@@ -59,8 +59,6 @@ components:
 # Design System: Kragsta Elektriska
 
 ## Overview
-
-**Creative North Star: "En lugnare arbetsdag"**
 
 This records the built exploratory mockups, not an approved final brand. Calm, minimal screens with readable status text and a clear next action follow the user's brief and references. The visual system uses paper surfaces, dark primary controls, and restrained lemon emphasis.
 
