@@ -43,3 +43,14 @@
 .timer-app-header .running-job-stop{border-radius:50%}
 .has-timer-status .toast{bottom:90px}
 @media(max-width:370px){.timer-app-header{padding-inline:18px}}
+/* Regelstöd: egenkontroll, ROT och fakturakrav */
+.ek-progress{height:4px;border-radius:4px;background:var(--panel);margin:2px 0 8px;overflow:hidden}.ek-progress span{display:block;height:100%;background:#6d7d4f}
+.ek-summary{display:flex;background:var(--panel);border-radius:var(--radius);padding:14px 16px;margin:0 0 20px}.ek-summary>div{flex:1}.ek-summary>div+div{border-left:1px solid #d4d9c9;padding-left:14px}.ek-summary small{font-size:10px;color:var(--muted);display:block;margin-bottom:6px}.ek-summary b{font-size:17px;font-weight:500}
+.ek-section header{margin-bottom:2px}.ek-ref{font-size:9.5px;color:var(--muted);margin-bottom:6px}
+.ek-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border-top:1px solid var(--line);padding:11px 0;min-height:56px}.ek-row .row-copy b{font-size:12px}.ek-row .status{font-size:9px}
+.ek-check{width:24px;height:24px;border-radius:50%;border:1.5px solid #b9c0ad;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}.ek-check .icon{width:14px;height:14px}.ek-check.ok{background:var(--ink);border-color:var(--ink);color:var(--paper)}.ek-check.na{background:var(--panel)}.ek-check.avvikelse{background:#f0e1d7;border-color:#d7b4a3;color:#884932}
+.ek-choice{border:0;padding:0;margin:8px 0}.ek-choice legend{font-size:12px;font-weight:550;margin-bottom:2px}.ek-choice legend span{font-weight:400;color:var(--muted)}.sheet .form .ek-choice .check-label{margin:8px 0}
+.invoice-warnings{margin:6px 0 2px;display:flex;flex-direction:column;align-items:start}.invoice-warnings .text-button{color:#884932;text-align:left}
+.doc-legal{font-size:8px;color:#4d5446;margin:4px 0!important}
+button.avatar{border:1px solid #d5dac7}
+.form:has(select[name=type] option[value=private]:checked) .company-fields{display:none}
