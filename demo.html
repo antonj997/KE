@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Om prototypen – Kragsta Elektriska</title>
+  <link rel="icon" type="image/svg+xml" href="assets/kragsta-icon.svg">
+  <style>
+    :root{--paper:#f7f7f2;--ink:#252923;--muted:#666b61;--panel:#edeee5;--line:#dddfd5;--lemon:#e9eca5;--board:#e9ebe5;--green:#073a24}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    header{border-bottom:1px solid var(--line);background:var(--board)}
+    .wrap{max-width:780px;margin:auto;padding:0 22px}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+    header img{height:44px;width:auto}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:50px;padding:11px 20px;font-size:14px}
+    .btn.secondary{background:var(--panel);color:var(--ink)}
+    main{padding-block:36px 60px}
+    h1{font-size:32px;font-weight:500;letter-spacing:-.8px;line-height:1.15;margin:0 0 12px}
+    h2{font-size:21px;font-weight:500;letter-spacing:-.4px;margin:44px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+    h3{font-size:16px;font-weight:600;margin:22px 0 6px}
+    p,li{font-size:15px}
+    .lead{font-size:17px;color:var(--muted);margin:0 0 22px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    ol li,ul li{margin:5px 0}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+    th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-weight:600;background:var(--panel)}
+    .note{background:var(--lemon);border-radius:14px;padding:14px 18px;font-size:14px}
+    nav.toc{background:var(--panel);border-radius:14px;padding:14px 20px;margin:26px 0}
+    nav.toc ol{margin:6px 0;padding-left:20px;columns:2;column-gap:30px}
+    nav.toc a{color:var(--ink)}
+    a{color:var(--green)}
+    code{background:var(--panel);padding:1px 6px;border-radius:6px;font-size:13px}
+    footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0 40px}
+    @media(max-width:600px){h1{font-size:26px}nav.toc ol{columns:1}header img{height:36px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><img src="assets/kragsta-elektriska.svg" alt="Kragsta Elektriska" width="90" height="44"><a class="btn" href="index.html">Öppna appen →</a></div></header>
+<main class="wrap">
+  <h1>Kundregister och fakturering för Kragsta Elektriska</h1>
+  <p class="lead">En prototyp för en liten elfirma: kunder, planering, tid och material, egenkontroll, fakturor och ROT. Den här sidan beskriver vad appen gör, vilka regler den följer och vad som saknas innan den kan användas på riktigt.</p>
+  <div class="actions"><a class="btn" href="index.html">Öppna appen</a><a class="btn secondary" href="#testa">Så testar du</a></div>
+
+  <nav class="toc" aria-label="Innehåll"><b>Innehåll</b><ol>
+    <li><a href="#prototyp">Vad prototypen är</a></li>
+    <li><a href="#flode">Arbetsflödet</a></li>
+    <li><a href="#funktioner">Funktioner</a></li>
+    <li><a href="#faktura">Faktura och moms</a></li>
+    <li><a href="#rot">ROT-avdrag</a></li>
+    <li><a href="#egenkontroll">Egenkontroll</a></li>
+    <li><a href="#testa">Så testar du</a></li>
+    <li><a href="#begransningar">Begränsningar</a></li>
+    <li><a href="#kallor">Källor</a></li>
+  </ol></nav>
+
+  <h2 id="prototyp">1. Vad prototypen är</h2>
+  <p>Appen körs helt i webbläsaren. Allt du skapar sparas i webbläsarens lokala lagring (<code>localStorage</code>) på den enhet du använder, och finns kvar när du laddar om sidan. Ingen data skickas till någon server, och det finns ingen inloggning eller synkronisering mellan enheter.</p>
+  <p>Första gången du öppnar appen väljer du att starta med exempeldata eller tomt. Under <b>Inställningar</b> kan du senare ladda exempeldata igen, exportera och importera en säkerhetskopia (JSON-fil) eller radera allt.</p>
+
+  <h2 id="flode">2. Arbetsflödet</h2>
+  <ol>
+    <li><b>Kund.</b> Privatperson eller företag, med adress och kontaktuppgifter. Företag kan markeras för omvänd byggmoms.</li>
+    <li><b>Jobb.</b> Bokas på en kund med datum och tid. Syns i Planering och på Idag.</li>
+    <li><b>Tid och material.</b> Starta timern på plats eller lägg till tid i efterhand. Material läggs till med antal och pris. Timpris och resa kan ändras per jobb.</li>
+    <li><b>Egenkontroll.</b> Checklista per jobb som signeras när den är klar.</li>
+    <li><b>Fakturautkast.</b> Skapas från jobbet. Raderna hämtas från tid, material och resa. ROT läggs till här vid behov.</li>
+    <li><b>Utfärda.</b> Fakturan får nästa nummer i serien och låses. Jobbets underlag låses också.</li>
+    <li><b>Skicka och följ upp.</b> Spara fakturan som PDF och mejla den. Registrera betalningen när den kommer. Förfallna fakturor visas på Idag.</li>
+    <li><b>ROT-ärende.</b> När kunden har betalat elektroniskt visar appen uppgifterna för begäran hos Skatteverket och sista datum.</li>
+  </ol>
+
+  <h2 id="funktioner">3. Funktioner</h2>
+  <table>
+    <tr><th>Vy</th><th>Innehåll</th></tr>
+    <tr><td>Idag</td><td>Antal jobb idag, antal att fakturera, nästa besök och en lista över det som behöver göras: förfallna fakturor, jobb klara att fakturera, osignerad egenkontroll, ROT att begära, saknade företagsuppgifter och årlig översyn av egenkontrollprogrammet.</td></tr>
+    <tr><td>Jobb</td><td>Filter för aktuella, att fakturera, fakturerade och alla. Jobbkort med kund, vägbeskrivning, timer, tid och material, egenkontroll och faktura.</td></tr>
+    <tr><td>Planering</td><td>Veckovy med dagar som har jobb markerade. Boka jobb direkt på vald dag.</td></tr>
+    <tr><td>Kunder</td><td>Sök och filtrera. Kundkort med telefon och e-post som länkar, kundens jobb och fakturor. Ändra och ta bort (kunder med jobb kan inte tas bort).</td></tr>
+    <tr><td>Fakturor</td><td>Utkast, skickade, förfallna och betalda. Förhandsgranskning som kan skrivas ut eller sparas som PDF. Mejl och påminnelse öppnas i ditt e-postprogram med färdig text.</td></tr>
+    <tr><td>Inställningar</td><td>Företagsuppgifter, egenkontrollprogram, standardpriser och datahantering.</td></tr>
+  </table>
+  <p>Timern fortsätter även om du byter vy eller laddar om sidan. När den är igång visas den överst i appen. Startar du timern på ett annat jobb stoppas och sparas den första.</p>
+
+  <h2 id="faktura">4. Faktura och moms</h2>
+  <p>Fakturan innehåller de uppgifter som mervärdesskattelagen kräver: fakturadatum, löpnummer, säljarens och köparens namn och adress, säljarens momsregistreringsnummer, vad som utförts och när, belopp exklusive moms, momssats och momsbelopp. F-skatt, bankgiro och betalningsvillkor skrivs också ut.</p>
+  <ul>
+    <li><b>Fakturanummer</b> tilldelas först när fakturan utfärdas, i obruten följd (t.ex. 2026-041, 2026-042). Startnumret ställs in under Företagsuppgifter.</li>
+    <li><b>Låsning.</b> En utfärdad faktura ändras inte. Appen sparar en kopia av rader, kund och företagsuppgifter vid utfärdandet.</li>
+    <li><b>Omvänd byggmoms.</b> För kunder markerade som byggföretag blir momsen 0 kr. Fakturan får köparens momsregistreringsnummer och texten "Omvänd betalningsskyldighet". Appen stoppar utfärdande om numret saknas.</li>
+    <li><b>Vanlig moms</b> är 25 % på hela beloppet exklusive moms.</li>
+    <li>Appen stoppar utfärdande om organisationsnummer, momsregistreringsnummer, adress eller bankgiro saknas.</li>
+  </ul>
+
+  <h2 id="rot">5. ROT-avdrag</h2>
+  <p>ROT kan läggas till på fakturautkast till privatpersoner.</p>
+  <ul>
+    <li>Avdraget är <b>30 % av arbetskostnaden inklusive moms</b>. Material och resa ingår inte.</li>
+    <li>Taket är <b>50 000 kr per person och år</b>. Du anger hur mycket varje köpare redan har använt i år, och appen begränsar avdraget därefter.</li>
+    <li>Upp till två köpare med andelar som tillsammans blir 100 %.</li>
+    <li>Småhus kräver fastighetsbeteckning, bostadsrätt kräver föreningens organisationsnummer och lägenhetsnummer.</li>
+    <li>Personnummer kontrolleras med kontrollsiffra och visas maskerat i appen. På fakturan skrivs det ut i sin helhet.</li>
+    <li>ROT kräver att kunden betalar elektroniskt. Registreras en kontant betalning visar ROT-ärendet att begäran inte kan göras.</li>
+    <li>Begäran ska ha kommit in till Skatteverket senast 31 januari året efter betalningen. Från 1 januari 2027 ska den ange om underentreprenör eller inhyrd personal använts.</li>
+  </ul>
+  <p class="note">Appen skickar inget till Skatteverket. Begäran görs i Skatteverkets e-tjänst Rot och rut. I appen markerar du att den är skickad.</p>
+
+  <h2 id="egenkontroll">6. Egenkontroll</h2>
+  <p>Elinstallationsföretag ska ha ett dokumenterat egenkontrollprogram (24 § elsäkerhetslagen, ELSÄK-FS 2017:3). Appen har två delar:</p>
+  <h3>Checklista per jobb</h3>
+  <p>Strukturen följer Elsäkerhetsverkets mall, med 15 punkter i tre delar:</p>
+  <ul>
+    <li><b>Före arbetet:</b> anläggningskännedom, kravbestämning, rätt person, kontrollens omfattning, säkert arbete.</li>
+    <li><b>Kontroll före idrifttagning:</b> okulär kontroll, kontinuitet i skyddsledare (Ω), isolationsresistans (MΩ), polaritet, automatisk frånkoppling (Ω), jordfelsbrytare (ms), funktionsprov.</li>
+    <li><b>Dokumentation:</b> märkning, fel och brister, information till innehavaren.</li>
+  </ul>
+  <p>Varje punkt markeras som utförd, ej aktuell eller avvikelse. En avvikelse kräver en anteckning. När alla punkter är besvarade kan checklistan signeras. Ändras en punkt efteråt tas signaturen bort. Fakturan varnar om egenkontrollen inte är signerad.</p>
+  <h3>Företagets egenkontrollprogram</h3>
+  <p>Registrering hos Elsäkerhetsverket, elinstallatör för regelefterlevnad, typer av arbete och datum för årlig översyn. Appen påminner när översynen är äldre än ett år.</p>
+
+  <h2 id="testa">7. Så testar du</h2>
+  <ol>
+    <li><a href="index.html">Öppna appen</a> och välj <b>Starta med exempeldata</b>.</li>
+    <li>På <b>Idag</b> syns en förfallen faktura och ett jobb som är klart att fakturera ("Laddbox i carport").</li>
+    <li>Öppna laddbox-jobbet och tryck <b>Skapa fakturautkast</b>.</li>
+    <li>Tryck <b>ROT-avdrag</b>. Ange en fastighetsbeteckning och testpersonnumret <code>19121212-1212</code>.</li>
+    <li>Tryck <b>Utfärda faktura</b>. Öppna <b>Visa faktura</b> och prova <b>Skriv ut / spara som PDF</b>.</li>
+    <li>Tryck <b>Registrera betalning</b> och välj ett elektroniskt betalsätt. ROT-ärendet visas.</li>
+    <li>Gå till jobbet "Nya uttag i kök" och starta timern. Byt vy och ladda om sidan: timern fortsätter.</li>
+    <li>Skapa en ny kund och ett nytt jobb, lägg till tid och material och gå igenom egenkontrollen.</li>
+    <li>Prova en företagskund med omvänd byggmoms, t.ex. jobbet för Lindgrens Bygg AB.</li>
+  </ol>
+  <p>Vill du börja om: <b>Inställningar → Ladda exempeldata</b> eller <b>Radera all data</b>.</p>
+
+  <h2 id="begransningar">8. Begränsningar</h2>
+  <ul>
+    <li>Data finns bara i den här webbläsaren på den här enheten. Rensas webbläsardata försvinner den. Exportera en säkerhetskopia om du vill spara.</li>
+    <li>Ingen inloggning, kryptering eller synkronisering. Använd inte riktiga personnummer.</li>
+    <li>Inga mejl skickas från appen. Mejlknapparna öppnar ditt e-postprogram, och PDF:en bifogar du själv.</li>
+    <li>Ingen koppling till bank, bokföringsprogram eller Skatteverket.</li>
+    <li>Ingen kreditfaktura, offert, delfakturering eller flera momssatser.</li>
+    <li>En faktura per jobb.</li>
+    <li>ROT-beräkningen avgör inte om kunden har rätt till avdraget. Grönt teknik-avdrag hanteras inte.</li>
+    <li>Reglerna är sammanställda i december 2026 och är inte juridisk rådgivning.</li>
+  </ul>
+
+  <h2 id="kallor">9. Källor</h2>
+  <ul>
+    <li><a href="https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momslagensregleromfakturering">Skatteverket – Momslagens regler om fakturering</a></li>
+    <li><a href="https://www.skatteverket.se/foretag/moms/sarskildamomsregler/byggverksamhet/omvandbetalningsskyldighetinombyggsektorn">Skatteverket – Omvänd betalningsskyldighet inom byggsektorn</a></li>
+    <li><a href="https://skatteverket.se/foretag/skatterochavdrag/rotochrut/safungerarrotavdraget">Skatteverket – Så fungerar rotavdraget för företag</a></li>
+    <li><a href="https://data.riksdagen.se/dokument/sfs-1999-1078.html">Bokföringslag (1999:1078)</a></li>
+    <li><a href="https://www.elsakerhetsverket.se/globalassets/pdf/anlaggning/egenkontrollprogram/mall-for-dokumentation-av-egenkontrollprogram.pdf">Elsäkerhetsverket – Mall för dokumentation av egenkontrollprogram (PDF)</a></li>
+    <li><a href="https://www.elsakerhetsverket.se/globalassets/foreskrifter/elsak-fs-2017-3-konsoliderad.pdf">ELSÄK-FS 2017:3, konsoliderad (PDF)</a></li>
+    <li><a href="https://www.elsakerhetsverket.se/Ta-fram-egenkontrollprogram/del-2-rutiner-och-kontroller/beskriv-hur-ni-kontrollerar-det-arbete-ni-utfort/">Elsäkerhetsverket – Beskriv hur ni kontrollerar det arbete ni utfört</a></li>
+  </ul>
+  <p>Fler källor och detaljer finns i <a href="https://github.com/antonj997/KE/blob/main/docs/regelverk.md">docs/regelverk.md</a>.</p>
+</main>
+<footer><div class="wrap">Kragsta Elektriska · Prototyp, december 2026 · <a href="index.html">Öppna appen</a></div></footer>
+</body>
+</html>
