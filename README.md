@@ -1,16 +1,13 @@
-# Kragsta Elektriska – first app concept
+# Kragsta Elektriska – prototyp
 
-Six Swedish phone mockups, a clickable prototype, and a user-flow view for Kragsta Elektriska. All customers, prices, addresses, jobs, and invoices are illustrative.
+Kundregister, planering, tid och material, egenkontroll och fakturering för en liten elfirma. Körs helt i webbläsaren och sparar data i `localStorage`. Ingen server, inga konton.
 
-Open `index.html` directly in a browser, or run `node design/serve.cjs` and visit `http://127.0.0.1:4173`.
+- **Appen:** `index.html` (live: https://antonj997.github.io/KE/)
+- **Om prototypen:** `demo.html` förklarar funktioner, ROT, egenkontroll, källor, begränsningar och hur man testar.
 
-## Review the concept
+Öppna `index.html` direkt i en webbläsare, eller kör `node design/serve.cjs` och gå till `http://127.0.0.1:4173`. Vid första start väljer man exempeldata eller tom start. Inställningar har export/import av säkerhetskopia (JSON), ladda exempeldata och radera allt.
 
-- **Skärmöversikt:** Idag, Kunder, Planering, Jobb, Tid & material, Faktura.
-- **Prova appen:** Add a customer, create a job, log time and materials, review the calculated invoice, optionally preview ROT, and simulate sending and payment.
-- **Användarflöde:** Main journey, payment follow-up, ROT after customer payment, and common exceptions.
-
-The visual direction uses off-white surfaces, charcoal primary actions, and restrained lemon/sage accents. The home screen leads with the next visit and urgent tasks. Information follows the customer and job into the invoice instead of being entered repeatedly.
+Koden: `compliance.js` innehåller regler och beräkningar (ROT, momsnummer, personnummer, egenkontrollpunkter). `app.js` innehåller datamodell, lagring, hash-routing (`#/jobb/12`, `#/fakturor/7/dokument` …) och vyerna.
 
 The app header and app icon use the selected Skylt K/lightning symbol: orange fill, dark green outline, stem serifs, and a clean upper right arm without a serif. It renders at 36px in the app header and 40px in the review header. The full wordmark is retained for invoices. The scalable assets are in `assets/`; they do not depend on installed fonts. `design/build-brand.ps1` records the wordmark construction and copies the selected icon source.
 
@@ -29,7 +26,7 @@ Start the timer on a job to reveal its inline lemon timer. On other screens, inc
 
 ## Prototype boundaries
 
-The demo uses in-memory data and resets on reload. It is an exploration of screens and workflow, not a production accounting or invoicing system. Sending, reminders, and payment registration are simulations. Company details, a real invoice number sequence, secure storage, and actual payment/delivery integrations are not configured. The invoice layout is explicitly marked as a draft/example. ROT is calculated by the rules above but does not establish customer eligibility, and no file is sent to Skatteverket.
+Data lives only in the browser's localStorage on one device. There is no login, encryption, sync, bank, accounting or Skatteverket integration. Email buttons open the user's mail client with prefilled text; the PDF is attached manually. Issued invoices are locked snapshots; credit invoices are not implemented. ROT is calculated by the rules above but does not establish customer eligibility.
 
 ## Before building the real app
 
@@ -54,6 +51,4 @@ Checked 3 November 2026. The concept separates work, materials, and travel. The 
 
 ## Verification
 
-Browser checks in `design/preview-check.cjs` cover the linked customer → job → time/material → invoice journey, totals, optional ROT calculation, simulated sending/payment, timer start/stop, customer search empty state, and horizontal overflow at 390px and 320px. Screenshots are in `design/previews/`. The check script expects Playwright available through Node's module resolution and optionally accepts `PREVIEW_BROWSER` (browser executable) and `PREVIEW_URL` (defaults to the local HTML file).
-
-`design/timer-brand-check.cjs` advances the browser clock to verify timer continuity through navigation, the exact elapsed display, stopping/saving once, branding, and indicator placement at 390px and 320px.
+The scripts in `design/` (`preview-check.cjs`, `timer-brand-check.cjs`) were written for the earlier screen-gallery concept and no longer match the app's markup.
