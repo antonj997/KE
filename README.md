@@ -18,9 +18,18 @@ The approved large logo uses tall, tightly spaced slab-serif letters and the arc
 
 Start the timer on a job to reveal its inline lemon timer. On other screens, including Idag, a compact 44px running-job status element with pill-shaped corners sits at the top right, alongside the K logo. Its header reserves space above the scrolling content. The counter continues updating as you navigate; tap the row to return to the job or stop to save that work session. The next visit stays compact on the home screen while work is running. The invoice paper places Faktura on the left and the logo at the top right of the same header row.
 
+## Regulatory support (December 2026)
+
+`compliance.js` adds the Swedish rules researched in [`docs/regelverk.md`](docs/regelverk.md), with sources. This is not legal advice.
+
+- **Invoice requirements:** company details (org. no., VAT no., F-tax, address, bankgiro) under the owner avatar on Idag. Invoice numbers are assigned in an unbroken series when an invoice is issued. The preview shows the mandatory VAT Act fields.
+- **Reverse-charge construction VAT:** company customers can be marked as construction companies. Their invoices have no VAT, include the buyer's VAT number, and carry the text "Omvänd betalningsskyldighet".
+- **ROT 2026:** 30% of labour including VAT, capped at 50,000 kr per person and year. Supports one or two buyers with shares and amounts already used, a property designation or BRF details, and personnummer with a checksum check, masked on screen. After an electronic payment, a ROT case shows the claim details and the 31 January deadline. It also asks the 2027 subcontractor question.
+- **Egenkontroll:** each job has a checklist following Elsäkerhetsverket's template (ELSÄK-FS 2017:3, 3 kap. 8–11 §§). It covers before the work, the check before commissioning (with measured values), and documentation. A deviation needs a note, and the checklist is signed. The invoice warns if it is unsigned. The company program page tracks registration, the compliance electrician and the annual review.
+
 ## Prototype boundaries
 
-The demo uses in-memory data and resets on reload. It is an exploration of screens and workflow, not a production accounting or invoicing system. Sending, reminders, and payment registration are simulations. Company details, a real invoice number sequence, secure storage, and actual payment/delivery integrations are not configured. The invoice layout is explicitly marked as a draft/example. ROT is a preliminary demonstration and does not establish customer eligibility.
+The demo uses in-memory data and resets on reload. It is an exploration of screens and workflow, not a production accounting or invoicing system. Sending, reminders, and payment registration are simulations. Company details, a real invoice number sequence, secure storage, and actual payment/delivery integrations are not configured. The invoice layout is explicitly marked as a draft/example. ROT is calculated by the rules above but does not establish customer eligibility, and no file is sent to Skatteverket.
 
 ## Before building the real app
 
