@@ -43,3 +43,76 @@
 .timer-app-header .running-job-stop{border-radius:50%}
 .has-timer-status .toast{bottom:90px}
 @media(max-width:370px){.timer-app-header{padding-inline:18px}}
+
+/* ==========================================================================
+   Fältläge: läsbarhet, tryckytor och mobilvy (december 2026)
+   Ett lager ovanpå konceptet. Höjer minsta textstorlek, kontrast och
+   tryckytor för användning ute på jobb, och låter prototypen fylla
+   skärmen på en riktig telefon. Färger, former och logotyp är oförändrade.
+   ========================================================================== */
+:root{--font:"App Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--muted:#575c52;--nav-idle:#5f6559}
+body{text-rendering:optimizeLegibility}
+
+/* Siffror står i linje i listor, summor och timer */
+.phone .stat-value,.phone .track-row>span,.phone .track-total,.phone .totals-row,.phone .invoice-total,.phone .job-summary,.phone .timer-readout,.phone .running-job-copy,.phone .inline-timer-copy,.phone .invoice-list-row,.phone .timeline,.phone .day b,.phone .job-time{font-variant-numeric:tabular-nums}
+
+/* Minsta text i appen: 12 px för metadata, 13–14 px för det man agerar på */
+.phone .row-copy b,.phone .track-row b,.phone .invoice-table .track-row b{font-size:14px;line-height:1.35}
+.phone .row-copy small,.phone .contact-panel .row-copy small,.phone .track-row small,.phone .invoice-meta small,.phone .job-summary small,.phone .stat-label,.phone .schedule-header small,.phone .schedule-detail>span,.phone .schedule-detail p,.phone .schedule-gap,.phone .timeline,.phone .job-heading p,.phone .tracking-context,.phone .tiny-note,.phone .material-note,.phone .invoice-cta p,.phone .customer-count,.phone .customer-help,.phone .form-hint,.phone .rot-button small,.phone .invoice-total small,.phone .invoice-list-row p,.phone .next-job p,.phone .next-job-compact p,.phone .inline-timer-copy small,.phone .running-job-copy small,.phone .topbar>span{font-size:12px;line-height:1.45}
+.phone .track-row>span,.phone .track-total,.phone .totals-row,.phone .rot-button,.phone .form label,.phone .validation,.phone .toast,.phone .sheet p,.phone .page-heading p{font-size:13px}
+.phone .status,.phone .invoice-list-row .status{font-size:12px;padding:6px 10px}
+.phone .day small{font-size:11px}
+.phone .text-button{font-size:13px}
+.phone .chip{font-size:13px}
+.phone .search-box input{font-size:16px}
+.phone .btn{font-size:14px}
+.phone .track-buttons .btn,.phone .timer-bar .btn{font-size:13px}
+.phone .running-job-label,.phone .running-job-title,.phone .running-job-copy b{font-size:12px}
+.phone .phone-nav button{font-size:11.5px;color:var(--nav-idle);min-height:52px}
+.phone .phone-nav button.active{color:var(--ink)}
+.phone .phone-nav .icon{width:22px;height:22px}
+.phone .validation{color:var(--danger);font-weight:500}
+
+/* Tryckytor minst 44 px, även med arbetshandskar */
+.phone .text-button,.phone .invoice-actions .text-button,.open-screen{min-height:44px}
+.phone .track-buttons .btn,.phone .timer-bar .btn,.phone .rot-button{min-height:44px}
+.phone .track-section .btn{min-height:44px!important}
+.phone .icon-button{min-width:44px;min-height:44px}
+.phone .track-row>span .icon-button{min-width:40px;min-height:44px}
+.phone .chip{min-height:44px;padding-inline:16px}
+.phone .btn{min-height:48px}
+.phone .search-box{height:48px}
+.phone .form input,.phone .form select,.phone .form textarea,.phone .sheet .form input,.phone .sheet .form select{min-height:48px}
+
+/* Tydligare tryckrespons när hover inte finns */
+.phone button:active:not(:disabled),.phone a:active{transform:scale(.98)}
+.phone button{transition:background .15s,transform .08s}
+.phone button:focus-visible{outline-offset:2px}
+
+/* Studio-sidan: läsbara flikar och fotnoter */
+.studio-tabs button{font-size:14px}
+.demo-note,.concept-tag,.screen-number,.step-marker,.studio-footer,.prototype-guide .fine-print,.studio-reset{font-size:12px}
+.screen-caption{font-size:13px}
+
+@media(max-width:720px){
+  .studio-tabs{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  .studio-tabs::-webkit-scrollbar{display:none}
+  .studio-tabs button{font-size:13px;padding:0 14px;min-height:44px;flex-shrink:0;white-space:nowrap}
+  .intro p,.flow-intro p{font-size:14px}
+  .demo-note,.concept-tag{font-size:12px}
+  .studio-footer{font-size:11px}
+}
+
+/* På en riktig telefon: prototypen fyller skärmen, utan ram och låtsas-statusrad */
+@media(max-width:520px){
+  #live-phone{width:100vw;margin-left:calc(50% - 50vw)}
+  #live-phone .phone,.prototype-layout #live-phone .phone{max-width:none;height:100svh;border:0;outline:0;border-radius:0;box-shadow:none}
+  #live-phone .phone-status,#live-phone .home-indicator{display:none}
+  #live-phone .phone-content{padding-top:16px}
+  #live-phone .phone-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+  .phone .row-copy b,.phone .track-row b{font-size:13px}
+  .studio-tabs button{font-size:12px;padding-inline:11px}
+}
+@media(prefers-reduced-motion:reduce){.phone button:active:not(:disabled),.phone a:active{transform:none}}
